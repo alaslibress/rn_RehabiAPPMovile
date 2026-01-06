@@ -51,7 +51,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
         <View style={styles.logoContainer}>
           <MaterialIcons name="local-hospital" size={100} color={colores.primario} />
           <Text style={styles.titulo}>RehabiAPP</Text>
-          <Text style={styles.subtitulo}>Rehabilitación Inteligente</Text>
+          <Text style={styles.subtitulo}>Recuperate a tu ritmo</Text>
         </View>
 
         {/* Formulario */}

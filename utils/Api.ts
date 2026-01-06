@@ -56,3 +56,20 @@ export async function cargarTratamientos(dni: string): Promise<Tratamientos>{
   const respuesta = await axios.get(url);
   return respuesta.data;
 }
+
+//ACTUALIZAR PACIENTE
+export async function actualizarPaciente(dni: string, datos: Partial<Paciente>): Promise<Paciente> {
+  //Primero obtener el paciente para saber su ID en la base de datos
+  const url = `${BASE_URL}/pacientes?dni=${dni}`;
+  const respuesta = await axios.get(url);
+  const paciente = respuesta.data[0];
+  
+  if (!paciente) {
+    throw new Error('Paciente no encontrado');
+  }
+  
+  //Actualizar el paciente con PATCH (solo los campos que cambien)
+  const urlUpdate = `${BASE_URL}/pacientes/${paciente.id}`;
+  const respuestaUpdate = await axios.patch(urlUpdate, datos);
+  return respuestaUpdate.data;
+}

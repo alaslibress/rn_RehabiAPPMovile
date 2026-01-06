@@ -6,6 +6,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { Paciente } from '../model/Tipos';
 import { colores, globalStyles } from '../styles/GlobalStyles';
 import Boton from './Boton';
+import SelectorFoto from './SelectorFoto';
 import { cargarPaciente } from '../utils/Api';
 
 type ModalPerfilProps = {
@@ -14,10 +15,12 @@ type ModalPerfilProps = {
 
 export default function ModalPerfil({ salirPulsado }: ModalPerfilProps) {
   const [paciente, setPaciente] = useState<Paciente | null>(null);
+  const [fotoLocal, setFotoLocal] = useState<string | null>(null);
   const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
     accionCargarPerfil();
+    accionCargarFotoLocal();
   }, []);
 
   async function accionCargarPerfil() {
@@ -31,6 +34,37 @@ export default function ModalPerfil({ salirPulsado }: ModalPerfilProps) {
       mostrarError('No se pudo cargar el perfil');
     } finally {
       setCargando(false);
+    }
+  }
+
+  async function accionCargarFotoLocal() {
+    try {
+      const dni = await AsyncStorage.getItem('dni');
+      if (!dni) return;
+
+      const fotoGuardada = await AsyncStorage.getItem(`foto_perfil_${dni}`);
+      if (fotoGuardada) {
+        setFotoLocal(fotoGuardada);
+      }
+    } catch (error) {
+      console.error('Error cargando foto local:', error);
+    }
+  }
+
+  async function accionFotoSeleccionada(uri: string) {
+    try {
+      const dni = await AsyncStorage.getItem('dni');
+      if (!dni) return;
+
+      //Guardar en AsyncStorage
+      await AsyncStorage.setItem(`foto_perfil_${dni}`, uri);
+      
+      //Actualizar estado local
+      setFotoLocal(uri);
+      
+      Alert.alert('Éxito', 'Foto de perfil actualizada correctamente');
+    } catch (error) {
+      mostrarError('No se pudo guardar la foto');
     }
   }
 
@@ -60,16 +94,19 @@ export default function ModalPerfil({ salirPulsado }: ModalPerfilProps) {
       <ScrollView>
         <Text style={globalStyles.titulo}>Mi Perfil</Text>
 
-        {/* Foto de perfil */}
         <View style={styles.fotoContainer}>
           <Image
-            source={paciente.foto || 'https://via.placeholder.com/150'}
+            source={fotoLocal || paciente.foto || '../assets/user'}
             style={styles.fotoPerfil}
             contentFit="cover"
           />
         </View>
 
-        {/* Información personal */}
+        {/* Selector de foto */}
+        <View style={{ marginBottom: 24 }}>
+          <SelectorFoto onFotoSeleccionada={accionFotoSeleccionada} />
+        </View>
+
         <View style={globalStyles.card}>
           <Text style={globalStyles.subtitulo}>Información Personal</Text>
 
@@ -101,7 +138,6 @@ export default function ModalPerfil({ salirPulsado }: ModalPerfilProps) {
           </View>
         </View>
 
-        {/* Información médica */}
         <View style={globalStyles.card}>
           <Text style={globalStyles.subtitulo}>Información Médica</Text>
 
@@ -135,7 +171,7 @@ const styles = StyleSheet.create({
   },
   fotoContainer: {
     alignItems: 'center',
-    marginBottom: 24,
+    marginBottom: 16,
   },
   fotoPerfil: {
     width: 120,

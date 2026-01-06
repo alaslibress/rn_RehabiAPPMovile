@@ -7,6 +7,7 @@ import ModalPerfil from '../components/ModalPerfil';
 import ModalOpciones from '../components/ModalOpciones';
 import ModalAvance from '../components/ModalAvance';
 import ModalJuegos from '../components/ModalJuegos';
+import ModalResultados from '../components/ModalResultados'; // NUEVO
 
 type HomeScreenProps = {
   onCerrarSesion: () => void;
@@ -18,16 +19,15 @@ export default function HomeScreen({ onCerrarSesion }: HomeScreenProps) {
   const [modalOpcionesVisible, setModalOpcionesVisible] = useState(false);
   const [modalAvanceVisible, setModalAvanceVisible] = useState(false);
   const [modalJuegosVisible, setModalJuegosVisible] = useState(false);
+  const [modalResultadosVisible, setModalResultadosVisible] = useState(false); // NUEVO
 
   return (
     <View style={styles.contenedor}>
-      {/* Header */}
       <View style={styles.header}>
         <Text style={globalStyles.titulo}>RehabiAPP</Text>
         <Text style={globalStyles.textoClaro}>Bienvenido a tu rehabilitación</Text>
       </View>
 
-      {/* Contenido con scroll */}
       <ScrollView contentContainerStyle={styles.contenido}>
         
         {/* Sección: Juegos */}
@@ -42,7 +42,6 @@ export default function HomeScreen({ onCerrarSesion }: HomeScreenProps) {
           />
         </View>
 
-        {/* Sección: Accesos Rápidos */}
         <Text style={[globalStyles.subtitulo, { marginTop: 20 }]}>Accesos Rápidos</Text>
         
         <View style={styles.gridPictogramas}>
@@ -68,6 +67,13 @@ export default function HomeScreen({ onCerrarSesion }: HomeScreenProps) {
             colorFondo="#FFF3E0"
             colorIcono={colores.acento}
             onPress={() => setModalAvanceVisible(true)}
+          />
+          <Pictograma
+            icono="bar-chart"
+            texto="Resultados"
+            colorFondo="#E1F5FE"
+            colorIcono="#0288D1"
+            onPress={() => setModalResultadosVisible(true)}
           />
 
           <Pictograma
@@ -111,6 +117,12 @@ export default function HomeScreen({ onCerrarSesion }: HomeScreenProps) {
       {modalAvanceVisible && (
         <Modal animationType="slide" transparent={false}>
           <ModalAvance salirPulsado={() => setModalAvanceVisible(false)} />
+        </Modal>
+      )}
+
+      {modalResultadosVisible && (
+        <Modal animationType="slide" transparent={false}>
+          <ModalResultados salirPulsado={() => setModalResultadosVisible(false)} />
         </Modal>
       )}
     </View>

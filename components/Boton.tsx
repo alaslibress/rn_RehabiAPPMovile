@@ -7,12 +7,12 @@ type BotonProps = {
   color?: string;
 };
 
-export default function Boton({ texto, onPress, color = '#4CAF50' }: BotonProps) {
+export default function Boton({ texto, onPress, color = '#539cd0ff' }: BotonProps) {
   return (
     <Pressable
       style={({ pressed }) => [
         styles.boton,
-        { backgroundColor: pressed ? '#45a049' : color }
+        { backgroundColor: pressed ? '#356f99ff' : color }
       ]}
       onPress={onPress}
     >

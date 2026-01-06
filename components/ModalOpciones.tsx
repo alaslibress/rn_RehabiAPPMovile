@@ -88,7 +88,7 @@ export default function ModalOpciones({ salirPulsado, onCerrarSesion }: ModalOpc
           <Text style={globalStyles.texto}>RehabiAPP</Text>
           <Text style={globalStyles.textoClaro}>Versión 1.0.0</Text>
           <Text style={[globalStyles.textoClaro, { marginTop: 12 }]}>
-            Aplicación de rehabilitación inteligente para recuperación de movilidad.
+            Aplicación de rehabilitación inteligente para recuperación de movilidad. "Recuperate a tu ritmo"
           </Text>
         </View>
 

@@ -18,9 +18,9 @@ export default function Fab({ icono, onPress, bgColor }: FabProps) {
 
 const styles = StyleSheet.create({
   fab: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 46,
+    height: 46,
+    borderRadius: 23,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     elevation: 7,
   },
   iconoFab: {
-    fontSize: 28,
+    fontSize: 24,
     color: 'white',
   },
 });

@@ -1,4 +1,5 @@
 export type Paciente = {
+  id?: number;
   dni: string;
   nombre: string;
   apellidos: string;
