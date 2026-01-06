@@ -1,0 +1,128 @@
+{
+  "pacientes": [
+    {
+      "dni": "12345678A",
+      "nombre": "David",
+      "apellidos": "Ortega Delgado",
+      "edad": 45,
+      "telefono": "600123456",
+      "email": "Deivis@email.com",
+      "foto": "https://via.placeholder.com/150",
+      "protesis": true,
+      "id": "a446"
+    },
+    {
+      "dni": "23456789B",
+      "nombre": "Alex",
+      "apellidos": "Pozo Pérez",
+      "edad": 38,
+      "telefono": "611234567",
+      "email": "alex@email.com",
+      "foto": "https://via.placeholder.com/150",
+      "protesis": false,
+      "id": "5a52"
+    }
+  ],
+  "citas": [
+    {
+      "id": "1",
+      "dni_paciente": "12345678A",
+      "fecha": "2026-01-15",
+      "hora": "10:00",
+      "motivo": "Revisión mensual",
+      "estado": "pendiente"
+    },
+    {
+      "id": "2",
+      "dni_paciente": "12345678A",
+      "fecha": "2025-12-20",
+      "hora": "11:30",
+      "motivo": "Consulta de seguimiento",
+      "estado": "completada"
+    }
+  ],
+  "videojuegos": [
+    {
+      "id": "1",
+      "nombre": "Flexión de Piernas",
+      "descripcion": "Ejercicios de flexión y extensión para fortalecer las piernas",
+      "extremidad": "piernas",
+      "url": "",
+      "imagen": "https://via.placeholder.com/400x200/2196F3/FFFFFF?text=Piernas"
+    },
+    {
+      "id": "2",
+      "nombre": "Fuerza de Brazos",
+      "descripcion": "Entrenamiento de fuerza para recuperar movilidad en los brazos",
+      "extremidad": "brazos",
+      "url": "",
+      "imagen": "https://via.placeholder.com/400x200/4CAF50/FFFFFF?text=Brazos"
+    },
+    {
+      "id": "3",
+      "nombre": "Coordinación Manual",
+      "descripcion": "Ejercicios de precisión y coordinación para las manos",
+      "extremidad": "manos",
+      "url": "",
+      "imagen": "https://via.placeholder.com/400x200/FF9800/FFFFFF?text=Manos"
+    },
+    {
+      "id": "4",
+      "nombre": "Movilidad Antebrazo",
+      "descripcion": "Ejercicios de rotación y flexión del antebrazo",
+      "extremidad": "antebrazo",
+      "url": "",
+      "imagen": "https://via.placeholder.com/400x200/9C27B0/FFFFFF?text=Antebrazo"
+    }
+  ],
+  "resultados": [
+    {
+      "id": "1",
+      "dni_paciente": "12345678A",
+      "id_videojuego": 1,
+      "fecha": "2026-01-05",
+      "tiempo_segundos": 180,
+      "movimientos_correctos": 35,
+      "movimientos_incorrectos": 5,
+      "puntuacion": 850
+    },
+    {
+      "id": "2",
+      "dni_paciente": "12345678A",
+      "id_videojuego": 2,
+      "fecha": "2026-01-04",
+      "tiempo_segundos": 210,
+      "movimientos_correctos": 28,
+      "movimientos_incorrectos": 7,
+      "puntuacion": 720
+    },
+    {
+      "id": "8efc",
+      "dni_paciente": "12345678A",
+      "id_videojuego": "1",
+      "fecha": "2026-01-06",
+      "tiempo_segundos": 314,
+      "movimientos_correctos": 29,
+      "movimientos_incorrectos": 7,
+      "puntuacion": 675
+    }
+  ],
+  "tratamientos": [
+    {
+      "id": "1",
+      "dni_paciente": "12345678A",
+      "id_videojuego": 1,
+      "sesiones_realizadas": 8,
+      "sesiones_totales": 20,
+      "objetivo": "Recuperar movilidad completa en piernas"
+    },
+    {
+      "id": "2",
+      "dni_paciente": "12345678A",
+      "id_videojuego": 2,
+      "sesiones_realizadas": 5,
+      "sesiones_totales": 15,
+      "objetivo": "Fortalecer brazos para actividades diarias"
+    }
+  ]
+}
