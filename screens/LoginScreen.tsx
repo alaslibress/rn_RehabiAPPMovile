@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MaterialIcons } from '@expo/vector-icons';
 import { colores, globalStyles } from '../styles/GlobalStyles';
 import { cargarPaciente } from '../utils/Api';
+import { Image } from 'expo-image';
 
 type LoginScreenProps = {
   onLogin: () => void;
@@ -49,7 +50,10 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
       <View style={styles.contenido}>
         {/* Logo */}
         <View style={styles.logoContainer}>
-          <MaterialIcons name="local-hospital" size={100} color={colores.primario} />
+          <Image
+            source={require('../assets/logo.png')}
+            style={styles.logo}
+          />
           <Text style={styles.titulo}>RehabiAPP</Text>
           <Text style={styles.subtitulo}>Recuperate a tu ritmo</Text>
         </View>
@@ -161,5 +165,10 @@ const styles = StyleSheet.create({
     color: colores.textoClaro,
     marginTop: 20,
     fontSize: 14,
+  },
+  logo: {
+    width: 100, 
+    height: 100,  
+    marginBottom: 10,
   },
 });

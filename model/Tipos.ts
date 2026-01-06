@@ -16,7 +16,7 @@ export type Juego = {
   descripcion: string;
   extremidad: 'piernas'|'brazos'|'manos'|'antebrazo';
   url: string;
-  imagen: string;
+  imagen: number;
 };
 
 export type Juegos = Array<Juego>;

@@ -5,6 +5,16 @@ import { Image } from 'expo-image';
 import { colores } from '../styles/GlobalStyles';
 import { MaterialIcons } from '@expo/vector-icons';
 
+//MAPEO DE IMÁGENES
+const IMAGENES_VIDEOJUEGOS: { [key: number]: any } = {
+  1: require('../assets/piernas'),
+  2: require('../assets/brazos'),
+  3: require('../assets/manos'),
+  4: require('../assets/antebrazo'),
+};
+
+const IMAGEN_DEFAULT = require('../assets/default'); //Imagen por defecto
+
 type ItemJuegoProps = {
   item: Juego;
   accionAbrirDetalleJuego: (juego: Juego) => void;
@@ -31,9 +41,19 @@ export default function ItemJuego({ item, accionAbrirDetalleJuego }: ItemJuegoPr
     return iconosMap[extremidad] || 'gamepad';
   };
 
+  //Obtener la imagen correcta según el ID
+  const getImagenJuego = () => {
+    const imagenId = typeof item.imagen === 'number' ? item.imagen : parseInt(item.imagen);
+    return IMAGENES_VIDEOJUEGOS[imagenId] || IMAGEN_DEFAULT;
+  };
+
   return (
     <Pressable style={styles.contenedor} onPress={() => accionAbrirDetalleJuego(item)}>
-      <Image source={item.imagen} style={styles.imagen} contentFit="cover" />
+      <Image 
+        source={getImagenJuego()} 
+        style={styles.imagen} 
+        contentFit="cover" 
+      />
       <View style={styles.info}>
         <View style={styles.encabezado}>
           <Text style={styles.nombre}>{item.nombre}</Text>

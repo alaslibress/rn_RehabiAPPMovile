@@ -48,7 +48,7 @@
       "descripcion": "Ejercicios de flexión y extensión para fortalecer las piernas",
       "extremidad": "piernas",
       "url": "",
-      "imagen": "./assets/piernas"
+      "imagen": 1
     },
     {
       "id": "2",
@@ -56,7 +56,7 @@
       "descripcion": "Entrenamiento de fuerza para recuperar movilidad en los brazos",
       "extremidad": "brazos",
       "url": "",
-      "imagen": "./assets/brazos"
+      "imagen": 2
     },
     {
       "id": "3",
@@ -64,7 +64,7 @@
       "descripcion": "Ejercicios de precisión y coordinación para las manos",
       "extremidad": "manos",
       "url": "",
-      "imagen": "./assets/manos"
+      "imagen": 3
     },
     {
       "id": "4",
@@ -72,7 +72,7 @@
       "descripcion": "Ejercicios de rotación y flexión del antebrazo",
       "extremidad": "antebrazo",
       "url": "",
-      "imagen": "./assets/antebrazo"
+      "imagen": 4
     }
   ],
   "resultados": [
