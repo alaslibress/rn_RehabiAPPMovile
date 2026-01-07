@@ -7,13 +7,13 @@ import { MaterialIcons } from '@expo/vector-icons';
 
 //MAPEO DE IMÁGENES
 const IMAGENES_VIDEOJUEGOS: { [key: number]: any } = {
-  1: require('../assets/piernas'),
-  2: require('../assets/brazos'),
-  3: require('../assets/manos'),
-  4: require('../assets/antebrazo'),
+  1: require('../assets/piernas.jpg'),
+  2: require('../assets/brazos.jpg'),
+  3: require('../assets/manos.avif'),
+  4: require('../assets/antebrazo.jpeg'),
 };
 
-const IMAGEN_DEFAULT = require('../assets/default'); //Imagen por defecto
+const IMAGEN_DEFAULT = require('../assets/default.jpg'); //Imagen por defecto
 
 type ItemJuegoProps = {
   item: Juego;
